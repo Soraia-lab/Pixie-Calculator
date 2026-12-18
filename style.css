@@ -1,0 +1,137 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: transparent;
+    user-select: none;
+    overflow: hidden;
+}
+
+#calculator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: #fff4f7;
+    border: 6px solid #ff4d94;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+#drag-bar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffb3d9;
+    color: #ffffff;
+    font-size: clamp(0.7rem, 2.5vw, 0.95rem);
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    cursor: grab;
+}
+
+#drag-bar:active {
+    cursor: grabbing;
+}
+
+#minimize-btn,
+#reload-btn,
+#close-btn {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    min-height: 22px;
+    padding: 0;
+    margin-left: 4px;
+    border-radius: 50%;
+    border: none;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#minimize-btn {
+    background-color: #ff99cc;
+}
+
+#reload-btn {
+    background-color: #ff81c0;
+}
+
+#close-btn {
+    background-color: #ff4d94;
+}
+
+#minimize-btn:hover,
+#reload-btn:hover {
+    background-color: #ff4d94;
+}
+
+#close-btn:hover {
+    background-color: #e60073;
+}
+
+#calculator.minimized {
+    height: auto;
+}
+
+#calculator.minimized #display,
+#calculator.minimized #keys {
+    display: none;
+}
+
+#display {
+    flex-shrink: 0;
+    width: 100%;
+    min-width: 0;
+    padding: clamp(6px, 1.5vh, 14px) clamp(8px, 3vw, 18px);
+    font-size: clamp(1.1rem, 7vw, 2.8rem);
+    text-align: right;
+    border: none;
+    background-color: #fdcee4;
+    color: #ffffff;
+    outline: none;
+}
+
+#keys {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: clamp(3px, 1.2vw, 8px);
+    padding: clamp(6px, 2vw, 14px);
+}
+
+#keys button {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 999px;
+    border: none;
+    background-color: #ff81c0;
+    color: #ffffff;
+    font-size: clamp(0.75rem, 4vw, 1.6rem);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#keys button:hover {
+    background-color: #ff4d94;
+}
+
+#keys button:active {
+    background-color: #e60073;
+}
